@@ -1,0 +1,191 @@
+/* ============================================
+   Accesibilidad WCAG 2.2
+   ============================================ */
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100000;
+  padding: 12px 20px;
+  background: var(--gold-400);
+  color: #1a0a00;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 2px solid var(--gold-200);
+  text-decoration: none;
+  transition: top 0.2s var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 16px;
+  outline: 2px solid var(--gold-100);
+  outline-offset: 2px;
+}
+
+/* Visually hidden utility (para texto solo para SR) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visible global — solo teclado */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Asegurar que el outline se vea sobre el fondo oscuro */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline-color: var(--gold-200);
+  box-shadow: 0 0 0 4px rgba(255, 200, 61, 0.25);
+}
+
+/* Scroll margin para que los anchors no queden tapados por nav/HUD */
+:target,
+section[id],
+.panel[id] {
+  scroll-margin-top: 110px;
+}
+
+/* Tabs y toggles: focus más visible */
+.tab:focus-visible,
+.toggle:focus-visible {
+  outline: 2px solid var(--gold-200);
+  outline-offset: 2px;
+}
+
+/* Range input: focus visible en el thumb */
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 6px;
+}
+
+/* ===== Reduced motion: respetar usuarios con vestibular disorders ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Mantener legibilidad del contenido */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Cefalón: estado quieto */
+  .turing-core,
+  .turing-core-inner,
+  .turing-aura,
+  .turing-aura-2,
+  .turing-symbol,
+  .turing-frags,
+  .turing-inner-frags rect,
+  .turing-border,
+  .turing-pulse {
+    animation: none !important;
+  }
+}
+
+/* ===== High contrast: respetar usuarios con problemas de visión ===== */
+@media (prefers-contrast: more) {
+  :root {
+    --text-3: #D8C8B0;
+    --text-mute: #B8A590;
+    --border: rgba(255, 200, 61, 0.5);
+    --border-strong: rgba(255, 200, 61, 0.85);
+  }
+
+  .btn-ghost {
+    border-width: 2px;
+  }
+
+  :focus-visible {
+    outline-width: 3px;
+    outline-color: var(--gold-100);
+  }
+
+  /* Asegurar que el texto del pseudo código sea legible */
+  .pseudo {
+    color: #FFF8E8;
+  }
+
+  /* Forzar visibilidad de labels en celdas de tabla */
+  .cmp-table td,
+  .cmp-table th {
+    border-color: rgba(255, 200, 61, 0.45);
+  }
+}
+
+/* ===== Forced colors (Windows High Contrast Mode) ===== */
+@media (forced-colors: active) {
+  .btn,
+  .toggle,
+  .tab,
+  .field input,
+  .field select {
+    border: 1px solid CanvasText;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+
+  .crt-overlay,
+  .hex-bg {
+    display: none;
+  }
+
+  .gradient-text {
+    -webkit-text-fill-color: CanvasText;
+    background: none;
+    filter: none;
+  }
+}
+
+/* ===== Touch target sizes: mínimo 44x44 en móvil ===== */
+@media (max-width: 640px) {
+  .btn,
+  .toggle,
+  .tab {
+    min-height: 44px;
+  }
+
+  input[type="range"] {
+    min-height: 44px;
+  }
+}
+
+/* ===== Screen reader only descriptions ===== */
+.sr-description {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

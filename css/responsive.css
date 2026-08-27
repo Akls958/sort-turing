@@ -1,0 +1,116 @@
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-text .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explain-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .turing-mini {
+    position: static;
+    margin: 0 auto;
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+
+  .panel {
+    padding: 60px 18px;
+  }
+
+  .hero {
+    padding: 100px 18px 60px;
+  }
+
+  .hero-stats {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stats strong {
+    font-size: 1.4rem;
+  }
+
+  .viz-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .viz-metrics {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .metric {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .complexity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cmp-table {
+    font-size: 0.82rem;
+  }
+
+  .cmp-table th,
+  .cmp-table td {
+    padding: 10px 8px;
+  }
+
+  .cursor-dot, .cursor-ring {
+    display: none;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-inner { padding: 0 16px; }
+
+  .logo-text { font-size: 0.95rem; }
+
+  .control-panel,
+  .viz-panel,
+  .compare-card,
+  .chart-card,
+  .explain-card {
+    padding: 18px;
+  }
+}
