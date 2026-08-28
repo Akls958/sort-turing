@@ -9,6 +9,11 @@ window.Algorithms.tree = function* (arr, ascending = true) {
   let comparisons = 0;
   let swaps = 0;
 
+  if (a.length === 0) {
+    yield { type: 'done', array: [], comparisons, swaps };
+    return [];
+  }
+
   // Construir BST (primer elemento como raíz)
   const root = { val: a[0], left: null, right: null, idx: 0 };
 

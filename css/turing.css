@@ -1,220 +1,200 @@
 /* ============================================
-   Cephalon Turing — estilos del cefalón
+   Cephalon Turing — versión compartida
+   (viz-stage-mini y turing-mini usan el mismo look)
    ============================================ */
 
-.turing-stage {
+.turing-stage-mini,
+.turing-mini-stage {
   position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  max-width: 560px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-#turing-svg {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  z-index: 2;
-  filter: drop-shadow(0 0 40px rgba(255, 161, 26, 0.45));
+.turing-stage-mini {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  display: none;
 }
 
-/* Aura pulsante detrás */
-.turing-aura {
-  transform-origin: 400px 300px;
-  animation: breathe 4s var(--ease-in-out) infinite;
+.turing-svg-mini,
+.turing-mini-stage .turing-svg {
+  filter: drop-shadow(0 0 14px rgba(255, 161, 26, 0.5));
+  transition: filter 0.4s var(--ease-out);
 }
 
-.turing-aura-2 {
-  transform-origin: 400px 300px;
-  animation: breathe 3s var(--ease-in-out) infinite reverse;
+.turing-stage-mini .turing-svg-mini {
+  display: block;
+  width: 70px;
+  height: 70px;
 }
 
-/* Núcleo dorado */
-.turing-core {
-  transform-origin: 400px 300px;
-  animation: breathe 2.4s var(--ease-in-out) infinite;
+.turing-stage-mini:hover .turing-svg-mini {
+  filter: drop-shadow(0 0 22px rgba(255, 161, 26, 0.75));
 }
 
-.turing-core-inner {
-  transform-origin: 400px 300px;
-  animation: flicker 3.5s var(--ease-in-out) infinite;
+/* Cuerpo principal (octagonal) */
+.ceph-body {
+  filter: drop-shadow(0 0 4px rgba(255, 161, 26, 0.3));
+  animation: ceph-border-pulse 2.2s ease-in-out infinite;
 }
 
-/* Símbolo central */
-.turing-symbol {
-  transform-origin: 400px 295px;
-  animation: glow-pulse 2.5s ease-in-out infinite;
+@keyframes ceph-border-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 161, 26, 0.4)); }
+  50%      { filter: drop-shadow(0 0 10px rgba(255, 161, 26, 0.7)); }
 }
 
-/* Pupilas (ojos) */
-.turing-pupil {
+/* Halo exterior: pulsación lenta */
+.ceph-halo {
   transform-box: fill-box;
-  animation: drift 4s ease-in-out infinite;
+  transform-origin: center;
+  animation: ceph-halo-pulse 3.2s ease-in-out infinite;
+  mix-blend-mode: screen;
 }
 
-.turing-pupil:nth-of-type(2) {
-  animation-delay: -2s;
+@keyframes ceph-halo-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.95); }
+  50%      { opacity: 0.85; transform: scale(1.12); }
 }
 
-/* Fragmentos flotantes exteriores */
-.turing-frags {
-  transform-origin: 400px 300px;
-  animation: drift 6s ease-in-out infinite;
-}
-
-.turing-frags polygon:nth-child(2n) {
-  animation: drift 7s ease-in-out infinite reverse;
-  animation-delay: -2s;
-}
-
-.turing-frags polygon:nth-child(3n) {
-  animation: drift 8s ease-in-out infinite;
-  animation-delay: -4s;
-}
-
-/* Fragmentos internos */
-.turing-inner-frags rect {
+/* Bombilla interior: pulso sincronizado con la boca (simula habla) */
+.ceph-bulb {
   transform-box: fill-box;
-  animation: drift 5s ease-in-out infinite;
+  transform-origin: center;
+  animation: ceph-talk-pulse 1.4s ease-in-out infinite;
 }
 
-.turing-inner-frags rect:nth-child(2) { animation-delay: -1s; }
-.turing-inner-frags rect:nth-child(3) { animation-delay: -2s; }
-.turing-inner-frags rect:nth-child(4) { animation-delay: -3s; }
-
-/* Borde del cefalón con brillo */
-.turing-border {
-  animation: glow-pulse 3s ease-in-out infinite;
+.ceph-highlight {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ceph-highlight-pulse 1.4s ease-in-out infinite;
 }
 
-/* Destellos */
-.turing-sparkles circle {
-  animation: pulse 2s ease-in-out infinite;
+@keyframes ceph-talk-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50%      { transform: scale(1.08); opacity: 1; }
 }
 
-.turing-sparkles circle:nth-child(2n) { animation-delay: -0.5s; }
-.turing-sparkles circle:nth-child(3n) { animation-delay: -1s; }
-.turing-sparkles circle:nth-child(4n) { animation-delay: -1.5s; }
+@keyframes ceph-highlight-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(1.15); }
+}
 
-/* Glitch overlay */
-.turing-glitch {
+/* Boca/triángulo: se mueve como si hablara */
+.ceph-mouth {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: ceph-talk 0.65s ease-in-out infinite alternate;
+}
+
+.ceph-mouth-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ceph-mouth-bar 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes ceph-talk {
+  0%   { transform: translateY(-2px) scaleY(0.9); }
+  100% { transform: translateY(2px) scaleY(1.15); }
+}
+
+@keyframes ceph-mouth-bar {
+  0%   { transform: scaleY(0.85); opacity: 0.85; }
+  100% { transform: scaleY(1.3); opacity: 1; }
+}
+
+/* Ojos: parpadeo ocasional */
+.ceph-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ceph-blink 5.5s infinite;
+}
+
+.ceph-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s var(--ease-out);
+}
+
+@keyframes ceph-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  93%, 95%      { transform: scaleY(0.1); }
+}
+
+/* Pupilas: ligera oscilación para "mirar alrededor" */
+@keyframes ceph-pupil-wander {
+  0%, 100% { transform: translate(-0.5px, 0); }
+  50%      { transform: translate(0.5px, -0.3px); }
+}
+
+/* Fragmentos flotantes */
+.ceph-fragments rect {
+  animation: frag-float 5s ease-in-out infinite;
+}
+
+.ceph-fragments rect.f1 { animation-delay: 0s; }
+.ceph-fragments rect.f2 { animation-delay: -0.6s; }
+.ceph-fragments rect.f3 { animation-delay: -1.2s; }
+.ceph-fragments rect.f4 { animation-delay: -1.8s; }
+.ceph-fragments rect.f5 { animation-delay: -2.4s; }
+.ceph-fragments rect.f6 { animation-delay: -3s; }
+.ceph-fragments rect.f7 { animation-delay: -3.6s; }
+.ceph-fragments rect.f8 { animation-delay: -4.2s; }
+
+@keyframes frag-float {
+  0%, 100% { transform: translateY(0); opacity: 0.3; }
+  50%      { transform: translateY(-7px); opacity: 0.9; }
+}
+
+/* Estados (processing/done) */
+.turing-stage-mini.processing .turing-svg-mini {
+  filter: drop-shadow(0 0 22px rgba(255, 61, 122, 0.7));
+}
+
+.turing-stage-mini.processing .ceph-bulb {
+  animation: ceph-talk-pulse 0.5s ease-in-out infinite;
+}
+
+.turing-stage-mini.processing .ceph-mouth {
+  animation: ceph-talk 0.25s ease-in-out infinite alternate;
+}
+
+.turing-mini-stage.speaking .ceph-bulb {
+  animation: ceph-talk-pulse 0.52s ease-in-out infinite;
+}
+
+.turing-mini-stage.speaking .ceph-mouth {
+  animation: ceph-talk 0.24s ease-in-out infinite alternate;
+}
+
+.turing-mini-stage.speaking .ceph-mouth-bar {
+  animation: ceph-mouth-bar 0.24s ease-in-out infinite alternate;
+}
+
+.turing-stage-mini.done .turing-svg-mini {
+  filter: drop-shadow(0 0 22px rgba(34, 197, 94, 0.6));
+}
+
+/* Pulse indicator */
+.turing-stage-mini .turing-pulse {
   position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px,
-      transparent 3px,
-      rgba(255, 200, 61, 0.04) 3px,
-      rgba(255, 200, 61, 0.04) 4px
-    );
-  z-index: 3;
-  pointer-events: none;
-  mix-blend-mode: overlay;
-  animation: flicker 0.18s infinite;
-}
-
-/* Scanline */
-.turing-scanline {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.turing-scanline::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 80px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(255, 200, 61, 0.18) 50%,
-    transparent 100%
-  );
-  animation: scan 4s linear infinite;
-}
-
-/* Vignette */
-.turing-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
-  pointer-events: none;
-  border-radius: var(--radius-lg);
-}
-
-/* Estado: idle (default) */
-.turing-stage.idle #turing-svg {
-  filter: drop-shadow(0 0 40px rgba(255, 161, 26, 0.45));
-}
-
-/* Estado: procesando */
-.turing-stage.processing #turing-svg {
-  filter: drop-shadow(0 0 50px rgba(255, 61, 122, 0.6));
-  animation: glitch-x 0.4s infinite;
-}
-
-.turing-stage.processing .turing-core {
-  animation: breathe 0.8s ease-in-out infinite;
-}
-
-/* Estado: éxito */
-.turing-stage.done #turing-svg {
-  filter: drop-shadow(0 0 50px rgba(34, 197, 94, 0.55));
-}
-
-/* Etiqueta inferior */
-.turing-label {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid var(--border-strong);
-  border-radius: 100px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--gold-200);
-  letter-spacing: 0.1em;
-  z-index: 5;
-  backdrop-filter: blur(8px);
-}
-
-.turing-pulse {
-  width: 8px;
-  height: 8px;
-  background: var(--gold-300);
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  background: #22C55E;
   border-radius: 50%;
-  box-shadow: 0 0 10px var(--gold-400);
+  box-shadow: 0 0 10px #22C55E;
   animation: pulse 1.5s ease-in-out infinite;
 }
 
-.turing-stage.processing .turing-pulse {
+.turing-stage-mini.processing .turing-pulse {
   background: var(--pink-400);
   box-shadow: 0 0 12px var(--pink-400);
-}
-
-.turing-stage.done .turing-pulse {
-  background: #22C55E;
-  box-shadow: 0 0 12px #22C55E;
 }
 
 /* ============================================
    Cephalon mini (en sección "explica")
    ============================================ */
+
 .turing-mini {
   position: sticky;
   top: 100px;
@@ -222,22 +202,16 @@
 }
 
 .turing-mini-stage {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
 }
 
-.turing-mini-stage svg {
+.turing-mini-stage .turing-svg {
   width: 200px;
   height: 200px;
   filter: drop-shadow(0 0 25px rgba(255, 161, 26, 0.4));
-}
-
-.mini-core {
-  transform-origin: 100px 100px;
-  animation: breathe 2.6s ease-in-out infinite;
 }
 
 .speech-bubble {
@@ -265,4 +239,9 @@
   background: var(--glass-strong);
   border-top: 1px solid var(--border-strong);
   border-left: 1px solid var(--border-strong);
+}
+
+/* Burscar clases huérfanas (compatibilidad) */
+.cephalon-sparkles, .turing-orbit-2 {
+  /* usadas por SVG antiguo si quedara alguna referencia */
 }

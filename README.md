@@ -55,6 +55,8 @@ ProyectoDiscreta/
 - Sección didáctica con pseudocódigo y complejidad
 - Gráfica comparativa (Chart.js)
 - Tabla teórica de complejidades
+- Estadística experimental: media, mínimo, máximo y desviación estándar sobre 7 ejecuciones
+- Pruebas de correctitud en ambos sentidos con casos vacíos, repetidos, ordenados, inversos y aleatorios
 - Fondo con partículas animadas
 - Cursor personalizado
 - Totalmente responsive

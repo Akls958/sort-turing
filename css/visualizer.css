@@ -119,9 +119,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(5, 2, 3, 0.6);
-  backdrop-filter: blur(4px);
-  transition: opacity 0.4s var(--ease-out);
+  background: rgba(5, 2, 3, 0.45);
+  backdrop-filter: blur(2px);
+  transition: opacity 0.4s var(--ease-out), backdrop-filter 0.4s;
   z-index: 2;
 }
 
@@ -234,18 +234,6 @@
   clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
 }
 
-.explain-card::before {
-  content: '// ALGORITHM_NOTATION';
-  position: absolute;
-  top: 14px;
-  right: 28px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--text-mute);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
 .explain-card h3 {
   font-family: var(--font-display);
   font-size: 1.6rem;
@@ -293,16 +281,6 @@
   overflow-x: auto;
   white-space: pre;
   position: relative;
-}
-
-.pseudo::after {
-  content: 'TURING_LANG';
-  position: absolute;
-  top: 6px;
-  right: 10px;
-  font-size: 0.6rem;
-  color: var(--text-mute);
-  letter-spacing: 0.2em;
 }
 
 .pseudo .kw { color: var(--pink-400); font-weight: 600; }
@@ -439,6 +417,8 @@
 
 .cmp-table {
   width: 100%;
+  min-width: 900px;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 0.92rem;
 }
@@ -455,19 +435,33 @@
   text-transform: uppercase;
   padding: 18px 18px;
   text-align: left;
+  vertical-align: middle;
   color: var(--gold-200);
   border-bottom: 1px solid var(--border-strong);
   background: rgba(0, 0, 0, 0.4);
 }
 
+.cmp-table th:nth-child(2),
+.cmp-table th:nth-child(3),
+.cmp-table th:nth-child(4),
+.cmp-table th:nth-child(5),
+.cmp-table th:nth-child(6),
+.cmp-table th:nth-child(7) {
+  text-align: center;
+}
+
 .cmp-table td {
-  padding: 16px 18px;
+  padding: 18px 18px;
   border-bottom: 1px solid var(--border);
   color: var(--text-1);
+  vertical-align: middle;
+  line-height: 1.4;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .cmp-table tbody tr {
-  transition: background 0.25s, transform 0.25s;
+  transition: background 0.25s;
   position: relative;
 }
 
@@ -488,6 +482,10 @@
 
 .cmp-table tbody tr:hover::before {
   width: 3px;
+}
+
+.cmp-table tbody tr:hover td:first-child {
+  color: var(--gold-100);
 }
 
 .cmp-table tbody tr:last-child td {
@@ -513,6 +511,13 @@
 .cmp-table td:nth-child(3),
 .cmp-table td:nth-child(4) {
   color: var(--cyan-400);
+  text-align: center;
+}
+
+.cmp-table td:nth-child(5),
+.cmp-table td:nth-child(6),
+.cmp-table td:nth-child(7) {
+  text-align: center;
 }
 
 /* ============================================

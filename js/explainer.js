@@ -14,7 +14,7 @@
   <span class="kw">para</span> j <span class="kw">desde</span> 0 <span class="kw">hasta</span> n-i-2:
     <span class="kw">si</span> a[j] <span class="fn">&gt;</span> a[j+1]:
       <span class="fn">intercambiar</span>(a[j], a[j+1])`,
-      quote: 'Comparo vecinos y los intercambio si están desordenados. Simple, pero O(n²).',
+      quote: 'Empieza por los vecinos: compara, intercambia y vuelve a intentarlo. Así se entiende la idea de ordenar paso a paso.',
       cx: { best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)' },
     },
     tree: {
@@ -36,7 +36,7 @@
   <span class="kw">si no</span>:
     <span class="kw">si</span> nodo.der == <span class="num">null</span>: nodo.der = x
     <span class="kw">si no</span>: <span class="fn">insertarBST</span>(nodo.der, x)`,
-      quote: 'Construyo un BST y lo recorro en in-orden. O(n log n) en promedio.',
+      quote: 'Cada valor busca su lugar en el árbol. Después, el recorrido in-orden los devuelve en orden.',
       cx: { best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n²)', space: 'O(n)' },
     },
     tim: {
@@ -55,7 +55,7 @@
     <span class="fn">merge</span>(a, izq,
             <span class="fn">min</span>(izq+size, n),
             <span class="fn">min</span>(izq+2*size-<span class="num">1</span>, n-<span class="num">1</span>))`,
-      quote: 'Runs + inserción + merge. El estándar de Python y Java: O(n log n) estable.',
+      quote: 'No todo está desordenado. Tim Sort conserva los grupos útiles y solo trabaja donde hace falta.',
       cx: { best: 'O(n)', avg: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)' },
     },
   };

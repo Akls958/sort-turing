@@ -1,0 +1,255 @@
+/* ============================================
+   Metodología y resultados experimentales
+   ============================================ */
+
+.measurement-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.measurement-card,
+.benchmark-card {
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  padding: 26px;
+  position: relative;
+  overflow: hidden;
+}
+
+.measurement-card::after,
+.benchmark-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-400), transparent);
+}
+
+.measurement-heading,
+.benchmark-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.measurement-heading .section-kicker,
+.benchmark-heading .section-kicker {
+  margin-bottom: 8px;
+  font-size: 0.62rem;
+}
+
+.measurement-card h3,
+.benchmark-card h3 {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--gold-200);
+}
+
+.measurement-mark {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--cyan-400);
+  white-space: nowrap;
+}
+
+.measurement-card p {
+  color: var(--text-2);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.formula-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.formula-row code,
+.source-note code {
+  font-family: var(--font-mono);
+  color: var(--cyan-400);
+  background: rgba(34, 211, 238, 0.07);
+  border: 1px solid var(--border-cyan);
+  padding: 8px 10px;
+  font-size: 0.72rem;
+}
+
+.source-note {
+  border-left: 2px solid var(--gold-400);
+  padding-left: 12px;
+  color: var(--text-3) !important;
+  font-size: 0.78rem !important;
+}
+
+.source-note code {
+  display: inline;
+  padding: 2px 5px;
+}
+
+.test-status,
+.benchmark-status {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  border: 1px solid var(--border);
+  padding: 7px 9px;
+  white-space: nowrap;
+}
+
+.test-status.pass {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.5);
+}
+
+.test-status.fail {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.validation-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 48px;
+  margin: 16px 0;
+}
+
+.validation-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.validation-item.pass {
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.07);
+}
+
+.validation-item.fail {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.benchmark-card {
+  margin-top: 20px;
+}
+
+.benchmark-scroll {
+  overflow-x: auto;
+}
+
+.benchmark-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.benchmark-table th {
+  padding: 12px;
+  color: var(--text-3);
+  background: rgba(0, 0, 0, 0.28);
+  border-bottom: 1px solid var(--border-strong);
+  text-align: left;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.benchmark-table td {
+  padding: 14px 12px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmark-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.benchmark-table tbody tr:hover td {
+  color: var(--text-0);
+  background: rgba(255, 161, 26, 0.05);
+}
+
+.benchmark-table td:first-child {
+  color: var(--gold-200);
+  font-weight: 700;
+}
+
+.benchmark-table td:not(:first-child) {
+  color: var(--cyan-400);
+}
+
+.chart-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  border: 1px dashed var(--border);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.chart-empty[hidden] {
+  display: none;
+}
+
+.table-note {
+  margin: 16px 2px 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--cyan-400);
+  color: var(--text-3);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.caveat {
+  background: rgba(34, 211, 238, 0.05);
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+@media (max-width: 840px) {
+  .measurement-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .measurement-card,
+  .benchmark-card {
+    padding: 20px;
+  }
+
+  .measurement-heading,
+  .benchmark-heading {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

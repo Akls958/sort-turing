@@ -1,0 +1,215 @@
+/* ============================================
+   Scroll FX — sistema unificado de movimientos
+   Cada elemento tiene su propia animación al
+   entrar al viewport
+   ============================================ */
+
+/* ---------- Helpers base ---------- */
+[data-fx] {
+  transition: opacity 0.9s var(--ease-out),
+              transform 0.9s var(--ease-out),
+              filter 0.9s var(--ease-out),
+              clip-path 0.9s var(--ease-out);
+  will-change: transform, opacity;
+}
+
+/* ---------- Estados iniciales (cada uno con su movimiento) ---------- */
+[data-fx="fade-up"]      { opacity: 0; transform: translateY(48px); }
+[data-fx="fade-down"]    { opacity: 0; transform: translateY(-48px); }
+[data-fx="fade-left"]    { opacity: 0; transform: translateX(-56px); }
+[data-fx="fade-right"]   { opacity: 0; transform: translateX(56px); }
+[data-fx="scale-in"]     { opacity: 0; transform: scale(0.86); }
+[data-fx="pop"]          { opacity: 0; transform: scale(0.5) rotate(-6deg); }
+[data-fx="clip-v"]       { opacity: 0; clip-path: inset(0 0 100% 0); }
+[data-fx="clip-h"]       { opacity: 0; clip-path: inset(0 100% 0 0); }
+[data-fx="blur-in"]      { opacity: 0; filter: blur(24px); transform: scale(1.05); }
+[data-fx="rise"]         { opacity: 0; transform: translateY(140%); }
+[data-fx="rotate-in"]    { opacity: 0; transform: perspective(900px) rotateY(-22deg) translateX(60px); transform-origin: left center; }
+[data-fx="spin-in"]      { opacity: 0; transform: rotate(-180deg) scale(0.5); }
+[data-fx="split-h"]      { opacity: 0; transform: translateX(-30px); letter-spacing: 0.4em; }
+
+/* Al regresar hacia arriba, la entrada invierte su trayectoria. */
+[data-fx="fade-up"].fx-return:not(.fx-in) { transform: translateY(-48px); }
+[data-fx="fade-down"].fx-return:not(.fx-in) { transform: translateY(48px); }
+[data-fx="fade-left"].fx-return:not(.fx-in) { transform: translateX(56px); }
+[data-fx="fade-right"].fx-return:not(.fx-in) { transform: translateX(-56px); }
+[data-fx="rotate-in"].fx-return:not(.fx-in) { transform: perspective(900px) rotateY(22deg) translateX(-60px); transform-origin: right center; }
+[data-fx="split-h"].fx-return:not(.fx-in) { transform: translateX(30px); }
+[data-words].fx-return:not(.fx-in) .word-reveal { transform: translateY(-8px) rotate(-2deg); }
+
+/* ---------- Estados finales (cuando entra al viewport) ---------- */
+[data-fx].fx-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: none;
+  letter-spacing: inherit;
+}
+
+[data-fx="rise"].fx-in   { transform: translateY(0); }
+[data-fx="rotate-in"].fx-in { transform: perspective(900px) rotateY(0) translateX(0); }
+[data-fx="spin-in"].fx-in { transform: rotate(0) scale(1); }
+
+/* ---------- Stagger: hijos dentro de [data-fx] con [data-stagger="selector"] ---------- */
+[data-fx][data-stagger] > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+[data-fx][data-stagger].fx-in > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-fx][data-stagger].fx-return:not(.fx-in) > * {
+  transform: translateY(-24px);
+}
+
+/* ---------- Word reveal: párrafos letra por letra ---------- */
+[data-words] .word-reveal {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px) rotate(2deg);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+[data-words].fx-in .word-reveal {
+  opacity: 1;
+  transform: translateY(0) rotate(0);
+}
+
+/* ---------- Magnetic: botones que siguen el cursor ---------- */
+[data-magnetic] {
+  transition: transform 0.4s var(--ease-out);
+  will-change: transform;
+}
+
+/* ---------- Tilt 3D: cards que rotan con el cursor ---------- */
+[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s;
+  will-change: transform;
+}
+
+[data-tilt] > * {
+  transform: translateZ(20px);
+}
+
+/* ---------- Ripple en click ---------- */
+[data-ripple] {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 200, 61, 0.5);
+  transform: scale(0);
+  animation: ripple 0.75s ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- Counter: números animados ---------- */
+[data-counter] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Parallax: backgrounds que se mueven más lento ---------- */
+[data-parallax] {
+  will-change: transform;
+}
+
+/* ============================================
+   Subtle continuous motion para que NADA esté
+   estático en la página
+   ============================================ */
+
+/* Tabla: realce suave en hover sin alterar la cuadrícula */
+.cmp-table tbody tr td {
+  transition: background 0.3s, color 0.3s;
+}
+
+.cmp-table tbody tr:hover td:first-child {
+  color: var(--gold-100);
+}
+
+/* Tabs: micro-shake al cambiar */
+.tab.fx-in {
+  animation: tab-pop 0.5s var(--ease-out);
+}
+
+@keyframes tab-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Hero stats: scale + glow on enter */
+.woven-stats li.fx-in strong {
+  animation: stat-in 0.7s var(--ease-out);
+  animation-delay: 0.2s;
+  animation-fill-mode: backwards;
+}
+
+@keyframes stat-in {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+    text-shadow: 0 0 0 transparent;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+    text-shadow: 0 0 24px rgba(255, 161, 26, 0.5);
+  }
+}
+
+/* Vignette interactive: brillo siguiendo cursor */
+.glow-follow {
+  position: fixed;
+  pointer-events: none;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 161, 26, 0.08) 0%, transparent 60%);
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+
+/* Hover glow on paragraphs (subtle) */
+[data-fx][data-fx]:hover {
+  /* noop placeholder */
+}
+
+/* Reduced motion: respetar usuarios sensibles */
+@media (prefers-reduced-motion: reduce) {
+  [data-fx],
+  [data-fx] *,
+  [data-words] .word-reveal,
+  [data-magnetic],
+  [data-tilt] {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    letter-spacing: inherit !important;
+    animation: none !important;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
+}

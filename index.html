@@ -7,13 +7,19 @@
   <meta name="description" content="Trabajo académico: visualización interactiva y comparativa de algoritmos de ordenamiento." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
   <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/overlays.css" />
   <link rel="stylesheet" href="css/turing.css" />
   <link rel="stylesheet" href="css/visualizer.css" />
   <link rel="stylesheet" href="css/algorithmViz.css" />
+  <link rel="stylesheet" href="css/wovenLight.css" />
+  <link rel="stylesheet" href="css/cephalon3d.css" />
+  <link rel="stylesheet" href="css/microanimations.css" />
+  <link rel="stylesheet" href="css/scrollFX.css" />
+  <link rel="stylesheet" href="css/statistics.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
@@ -24,10 +30,8 @@
   <!-- Hex grid sutil -->
   <div class="hex-bg" aria-hidden="true"></div>
 
-  <!-- Overlay CRT: scanlines + grain -->
+  <!-- Overlay CRT sutil -->
   <div class="crt-overlay" aria-hidden="true">
-    <div class="crt-scanlines"></div>
-    <div class="crt-grain"></div>
     <div class="crt-vignette"></div>
   </div>
 
@@ -49,16 +53,6 @@
     </div>
   </div>
 
-  <!-- HUD: barra de telemetría superior -->
-  <div class="hud-bar" id="hudBar" aria-hidden="true">
-    <div class="hud-cell"><span class="hud-label">SYS</span><span class="hud-value">TURING-Δ</span></div>
-    <div class="hud-cell"><span class="hud-label">LINK</span><span class="hud-value hud-ok">ESTABLE</span></div>
-    <div class="hud-cell"><span class="hud-label">UPLINK</span><span class="hud-value" id="hudUplink">04.21 ms</span></div>
-    <div class="hud-cell"><span class="hud-label">NODE</span><span class="hud-value">ACAD-7</span></div>
-    <div class="hud-cell hud-clock"><span class="hud-label">UTC</span><span class="hud-value" id="hudClock">--:--:--</span></div>
-    <div class="hud-cell hud-pulse"><span class="hud-pulse-dot"></span><span class="hud-value">LIVE</span></div>
-  </div>
-
   <!-- Cursor personalizado -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
@@ -66,238 +60,54 @@
   <!-- Navegación -->
   <header class="navbar" id="navbar">
     <div class="nav-inner">
-      <a href="#hero" class="logo">
+      <a href="#hero" class="logo" data-magnetic="0.3">
         <span class="logo-mark">◇</span>
-        <span class="logo-text">SORT<span class="accent">.TURING</span></span>
+        <span class="logo-text">Proyecto Discreta</span>
       </a>
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#hero">Inicio</a>
-        <a href="#controls">Controles</a>
-        <a href="#explica">Turing explica</a>
+      <nav class="nav-links" aria-label="Navegación principal" data-fx="fade-right" data-delay="0.4" data-stagger="a" data-stagger-step="0.08">
+        <a href="#controls">Visualizador</a>
+        <a href="#explica">Análisis</a>
         <a href="#comparativa">Comparativa</a>
-        <a href="#tabla">Tabla</a>
+        <a href="#tabla">Complejidad</a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section id="hero" class="hero">
-    <div class="hero-grid">
+  <!-- HERO — Woven Light concept -->
+  <section id="hero" class="hero hero-woven">
+    <div id="woven-canvas" aria-hidden="true"></div>
+    <div class="woven-vignette" aria-hidden="true"></div>
 
-      <div class="hero-text reveal" data-reveal>
-        <span class="badge">// TRABAJO_ACADÉMICO · MAT_DISCRETA · v1.0</span>
-        <h1>
-          <span class="glitch" data-text="Visualizador">Visualizador</span><br />
-          <span class="gradient-text">de Ordenamiento</span>
-        </h1>
-        <p class="lead">
-          Explora, compara y comprende el comportamiento de los algoritmos clásicos
-          de ordenamiento mediante animaciones en tiempo real, métricas y un
-          análisis comparativo de su complejidad computacional.
-        </p>
-        <div class="hero-actions">
-          <a href="#controls" class="btn btn-primary">
-            <span>Iniciar Análisis</span>
-            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#tabla" class="btn btn-ghost">Ver Tabla</a>
-        </div>
+    <nav class="woven-nav" aria-label="Identidad del sitio">
+      <a href="#hero" class="woven-brand">
+        <span class="woven-mark">◇</span>
+        <span class="woven-wordmark">TURING <span class="accent">· SORT</span></span>
+      </a>
+    </nav>
 
-        <ul class="hero-stats">
-          <li><strong>03</strong><span>Algoritmos</span></li>
-          <li><strong>02</strong><span>Órdenes</span></li>
-          <li><strong>∞</strong><span>Iteraciones</span></li>
-        </ul>
+    <div class="woven-content">
+      <span class="woven-tag" data-fx="clip-h">Trabajo académico · Matemática Discreta</span>
+
+      <h1 class="woven-headline" data-fx="split-h" id="wovenHeadline">
+        <span class="word" data-word="Algoritmos"><span class="letter">A</span><span class="letter">l</span><span class="letter">g</span><span class="letter">o</span><span class="letter">r</span><span class="letter">i</span><span class="letter">t</span><span class="letter">m</span><span class="letter">o</span><span class="letter">s</span></span>
+        <span class="word" data-word="de"><span class="letter">d</span><span class="letter">e</span></span>
+        <span class="word word-accent" data-word="Ordenamiento"><span class="letter">O</span><span class="letter">r</span><span class="letter">d</span><span class="letter">e</span><span class="letter">n</span><span class="letter">a</span><span class="letter">m</span><span class="letter">i</span><span class="letter">e</span><span class="letter">n</span><span class="letter">t</span><span class="letter">o</span></span>
+      </h1>
+
+
+      <div class="woven-actions" data-fx="fade-up" data-delay="0.3" id="wovenActions">
+        <a href="#controls" class="woven-btn woven-btn-primary" data-magnetic="0.2" data-ripple>
+          <span>Comenzar experimento</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#tabla" class="woven-btn woven-btn-ghost" data-magnetic="0.2" data-ripple>Tabla comparativa</a>
       </div>
 
-      <div class="hero-turing reveal" data-reveal>
-        <!-- Brackets HUD decorativos -->
-        <span class="bracket tl"></span>
-        <span class="bracket tr"></span>
-        <span class="bracket bl"></span>
-        <span class="bracket br"></span>
-
-        <!-- Cefalón Turing -->
-        <div class="turing-stage">
-          <div class="turing-glitch"></div>
-          <div class="turing-scanline"></div>
-          <div class="turing-vignette"></div>
-
-          <svg id="turing-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" aria-label="Cefalón Turing">
-            <defs>
-              <!-- Gradientes -->
-              <radialGradient id="goldCore" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFF6C2" stop-opacity="1"/>
-                <stop offset="35%" stop-color="#FFC83D" stop-opacity="0.95"/>
-                <stop offset="70%" stop-color="#F58A1F" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#7A3B07" stop-opacity="0"/>
-              </radialGradient>
-
-              <linearGradient id="goldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FFE07A"/>
-                <stop offset="50%" stop-color="#FFA11A"/>
-                <stop offset="100%" stop-color="#C46300"/>
-              </linearGradient>
-
-              <linearGradient id="circuitFill" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#1a0a08" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#070203" stop-opacity="0.95"/>
-              </linearGradient>
-
-              <linearGradient id="fragFill" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FFB028" stop-opacity="0.9"/>
-                <stop offset="100%" stop-color="#B85A00" stop-opacity="0.7"/>
-              </linearGradient>
-
-              <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFF6C2" stop-opacity="1"/>
-                <stop offset="60%" stop-color="#FFB800" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="#FFB800" stop-opacity="0"/>
-              </radialGradient>
-
-              <!-- Filtros -->
-              <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-
-              <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="8" result="b1"/>
-                <feGaussianBlur stdDeviation="2" in="SourceGraphic" result="b2"/>
-                <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-
-              <filter id="noise" x="0%" y="0%" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
-                <feColorMatrix values="0 0 0 0 1  0 0 0 0 0.6  0 0 0 0 0.1  0 0 0 0.08 0"/>
-              </filter>
-
-              <!-- Patrón de circuitos -->
-              <pattern id="circuitDots" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
-                <circle cx="7" cy="7" r="1.1" fill="#FF3D7A" opacity="0.85"/>
-                <circle cx="7" cy="7" r="0.4" fill="#FFE89C"/>
-              </pattern>
-
-              <pattern id="circuitLines" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M0 20 L40 20 M20 0 L20 40" stroke="#FF3D7A" stroke-width="0.5" opacity="0.5"/>
-              </pattern>
-
-              <!-- Forma del cefalón: rombo/cruz -->
-              <clipPath id="cephShape">
-                <path d="
-                  M 400 60
-                  L 560 180
-                  L 600 280
-                  L 560 360
-                  L 400 540
-                  L 240 360
-                  L 200 280
-                  L 240 180
-                  Z" />
-              </clipPath>
-            </defs>
-
-            <!-- Aura externa -->
-            <circle cx="400" cy="300" r="260" fill="url(#orbGlow)" opacity="0.55" class="turing-aura"/>
-            <circle cx="400" cy="300" r="180" fill="url(#orbGlow)" opacity="0.7" class="turing-aura-2"/>
-
-            <!-- Fragmentos flotantes -->
-            <g class="turing-frags">
-              <polygon points="80,180 130,170 140,210 90,225" fill="url(#fragFill)" opacity="0.75"/>
-              <polygon points="700,160 740,200 700,240 660,210" fill="url(#fragFill)" opacity="0.7"/>
-              <polygon points="100,420 150,400 165,445 110,470" fill="url(#fragFill)" opacity="0.65"/>
-              <polygon points="660,440 720,420 730,470 680,490" fill="url(#fragFill)" opacity="0.75"/>
-              <polygon points="180,80 230,90 220,135 175,125" fill="url(#fragFill)" opacity="0.55"/>
-              <polygon points="600,500 660,490 670,530 615,540" fill="url(#fragFill)" opacity="0.6"/>
-            </g>
-
-            <!-- Cuerpo principal del cefalón -->
-            <g clip-path="url(#cephShape)">
-              <!-- Fondo interno -->
-              <rect x="180" y="50" width="440" height="500" fill="url(#circuitFill)"/>
-
-              <!-- Patrón de circuitos -->
-              <rect x="180" y="50" width="440" height="500" fill="url(#circuitLines)"/>
-              <rect x="180" y="50" width="440" height="500" fill="url(#circuitDots)"/>
-
-              <!-- Líneas de circuito adicionales -->
-              <g stroke="#FF3D7A" stroke-width="1" fill="none" opacity="0.7">
-                <path d="M210 130 L290 130 L300 145 L380 145"/>
-                <path d="M590 130 L510 130 L500 145 L420 145"/>
-                <path d="M210 470 L290 470 L300 455 L380 455"/>
-                <path d="M590 470 L510 470 L500 455 L420 455"/>
-                <path d="M400 80 L400 140"/>
-                <path d="M400 460 L400 520"/>
-              </g>
-
-              <!-- Cubos que se desplazan dentro -->
-              <g class="turing-inner-frags">
-                <rect x="240" y="160" width="22" height="22" fill="url(#fragFill)" opacity="0.85"/>
-                <rect x="540" y="180" width="18" height="18" fill="url(#fragFill)" opacity="0.8"/>
-                <rect x="260" y="420" width="20" height="20" fill="url(#fragFill)" opacity="0.7"/>
-                <rect x="530" y="420" width="24" height="24" fill="url(#fragFill)" opacity="0.75"/>
-              </g>
-
-              <!-- Núcleo dorado central -->
-              <circle cx="400" cy="300" r="95" fill="url(#goldCore)" filter="url(#strongGlow)" class="turing-core"/>
-              <circle cx="400" cy="300" r="55" fill="#FFF6C2" opacity="0.9" class="turing-core-inner"/>
-
-              <!-- Símbolo central: triángulo (alerta/procesando) -->
-              <g class="turing-symbol" filter="url(#softGlow)">
-                <polygon points="400,260 435,325 365,325" fill="#3a1a00" stroke="#FFD580" stroke-width="2"/>
-                <rect x="396" y="290" width="8" height="20" fill="#FFD580"/>
-                <circle cx="400" cy="318" r="3" fill="#FFD580"/>
-              </g>
-
-              <!-- Ojos -->
-              <g class="turing-eyes">
-                <ellipse cx="340" cy="260" rx="14" ry="8" fill="#FFE89C" filter="url(#softGlow)"/>
-                <ellipse cx="460" cy="260" rx="14" ry="8" fill="#FFE89C" filter="url(#softGlow)"/>
-                <ellipse cx="340" cy="260" rx="5" ry="3" fill="#1a0a08" class="turing-pupil"/>
-                <ellipse cx="460" cy="260" rx="5" ry="3" fill="#1a0a08" class="turing-pupil"/>
-              </g>
-
-              <!-- Líneas de escaneo -->
-              <rect x="180" y="50" width="440" height="500" fill="url(#noise)" opacity="0.5"/>
-            </g>
-
-            <!-- Borde del cefalón -->
-            <path d="
-              M 400 60
-              L 560 180
-              L 600 280
-              L 560 360
-              L 400 540
-              L 240 360
-              L 200 280
-              L 240 180
-              Z"
-              fill="none"
-              stroke="url(#goldEdge)"
-              stroke-width="3"
-              filter="url(#softGlow)"
-              class="turing-border"
-            />
-
-            <!-- Destellos en esquinas -->
-            <g class="turing-sparkles">
-              <circle cx="240" cy="180" r="3" fill="#FFF6C2"/>
-              <circle cx="560" cy="180" r="3" fill="#FFF6C2"/>
-              <circle cx="600" cy="280" r="3" fill="#FFF6C2"/>
-              <circle cx="200" cy="280" r="3" fill="#FFF6C2"/>
-              <circle cx="240" cy="360" r="3" fill="#FFF6C2"/>
-              <circle cx="560" cy="360" r="3" fill="#FFF6C2"/>
-              <circle cx="400" cy="60" r="3" fill="#FFF6C2"/>
-              <circle cx="400" cy="540" r="3" fill="#FFF6C2"/>
-            </g>
-          </svg>
-
-          <div class="turing-label">
-            <span class="turing-pulse"></span>
-            <span>CEPHALON&nbsp;·&nbsp;<strong>TURING</strong>&nbsp;·&nbsp;ONLINE</span>
-          </div>
-        </div>
-      </div>
+      <ul class="woven-stats" id="wovenStats" data-fx="fade-up" data-delay="0.5" data-stagger="li" data-stagger-step="0.12">
+        <li><strong data-counter="3">0</strong><span>Algoritmos</span></li>
+        <li><strong data-counter="2">0</strong><span>Órdenes</span></li>
+        <li><strong>O(n²)</strong><span>Peor caso</span></li>
+      </ul>
     </div>
 
     <a href="#controls" class="scroll-cue" aria-label="Desplazarse hacia abajo">
@@ -307,18 +117,18 @@
 
   <!-- CONTROLES + VISUALIZADOR -->
   <section id="controls" class="panel">
-    <div class="section-head reveal" data-reveal>
-      <span class="section-kicker">01 — Laboratorio interactivo</span>
-      <h2>Configura y observa el ordenamiento</h2>
-      <p>Selecciona un algoritmo, define la cantidad de números y la dirección. La visualización se renderiza en tiempo real sobre el canvas.</p>
+    <div class="section-head" data-fx="fade-up">
+      <span class="section-kicker" data-words>01 — Visualizador</span>
+      <h2 data-fx="clip-h">Observa el ordenamiento en tiempo real</h2>
+      <p data-words>Selecciona el algoritmo, la cantidad de elementos y el sentido del orden. Las operaciones se contabilizan y muestran sobre el canvas.</p>
     </div>
 
     <div class="lab-grid">
 
       <!-- Panel izquierdo: controles -->
-      <aside class="control-panel reveal" data-reveal>
+      <aside class="control-panel" data-fx="fade-left" data-tilt="4">
 
-        <div class="field">
+        <div class="field" data-fx="fade-up" data-delay="0.05">
           <label for="algorithm">Modelo de ordenamiento</label>
           <div class="select-wrap">
             <select id="algorithm">
@@ -329,7 +139,7 @@
           </div>
         </div>
 
-        <div class="field">
+        <div class="field" data-fx="fade-up" data-delay="0.12">
           <label for="order">Forma de ordenar</label>
           <div class="toggle-group" role="radiogroup" aria-label="Forma de ordenar">
             <button type="button" class="toggle active" data-order="asc" role="radio" aria-checked="true">
@@ -343,18 +153,18 @@
           </div>
         </div>
 
-        <div class="field">
+        <div class="field" data-fx="fade-up" data-delay="0.19">
           <label for="size">Cantidad de números <span class="value-tag" id="sizeValue">40</span></label>
           <input type="range" id="size" min="5" max="200" value="40" />
         </div>
 
-        <div class="field">
+        <div class="field" data-fx="fade-up" data-delay="0.26">
           <label for="speed">Velocidad <span class="value-tag" id="speedValue">Normal</span></label>
           <input type="range" id="speed" min="1" max="5" value="3" />
         </div>
 
-        <div class="actions">
-          <button id="btnStart" class="btn btn-primary full">
+        <div class="actions" data-fx="rise" data-delay="0.32">
+          <button id="btnStart" class="btn btn-primary full" data-magnetic="0.25" data-ripple>
             <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
             Iniciar
           </button>
@@ -376,15 +186,86 @@
       </aside>
 
       <!-- Panel derecho: visualizador -->
-      <div class="viz-panel reveal" data-reveal>
+        <div class="viz-panel" data-fx="fade-right" data-tilt="4">
 
-        <div class="viz-header">
+        <div class="viz-header" data-fx="clip-h">
+          <!-- Cefalón Turing - octagonal con glow -->
+          <div class="turing-stage turing-stage-mini idle" aria-hidden="true">
+            <svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" class="turing-svg-mini" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="coreGlowM" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#FFFCE0"/>
+                  <stop offset="22%" stop-color="#FFE07A"/>
+                  <stop offset="55%" stop-color="#FFA11A"/>
+                  <stop offset="85%" stop-color="#7A3B07" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#7A3B07" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="bulbM" cx="40%" cy="40%" r="65%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="35%" stop-color="#FFE07A"/>
+                  <stop offset="75%" stop-color="#FFA11A"/>
+                  <stop offset="100%" stop-color="#7A3B07"/>
+                </radialGradient>
+                <linearGradient id="borderM" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFE07A"/>
+                  <stop offset="50%" stop-color="#FFA11A"/>
+                  <stop offset="100%" stop-color="#7A3B07"/>
+                </linearGradient>
+                <filter id="bloomM" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="4"/>
+                </filter>
+              </defs>
+
+              <!-- Fragmentos flotantes (data bits) -->
+              <g class="ceph-fragments">
+                <rect class="frag f1" x="32" y="22" width="4" height="4" fill="rgba(255,255,255,0.7)"/>
+                <rect class="frag f2" x="48" y="48" width="3" height="3" fill="rgba(255,255,255,0.5)"/>
+                <rect class="frag f3" x="20" y="70" width="3" height="3" fill="rgba(255,232,156,0.6)"/>
+                <rect class="frag f4" x="165" y="35" width="4" height="4" fill="rgba(255,255,255,0.7)"/>
+                <rect class="frag f5" x="175" y="78" width="3" height="3" fill="rgba(255,232,156,0.5)"/>
+                <rect class="frag f6" x="148" y="50" width="3" height="3" fill="rgba(255,255,255,0.4)"/>
+                <rect class="frag f7" x="50" y="170" width="3" height="3" fill="rgba(255,232,156,0.5)"/>
+                <rect class="frag f8" x="155" y="160" width="4" height="4" fill="rgba(255,255,255,0.6)"/>
+              </g>
+
+              <!-- Forma octagonal del cefalón -->
+              <polygon
+                points="100,15 175,52 175,148 100,185 25,148 25,52"
+                fill="rgba(0,0,0,0.78)"
+                stroke="url(#borderM)"
+                stroke-width="2.5"
+                class="ceph-body"
+              />
+
+              <!-- Glow exterior -->
+              <ellipse cx="100" cy="100" rx="80" ry="80" fill="url(#coreGlowM)" opacity="0.18" class="ceph-halo"/>
+
+              <!-- Glow interior (como bombilla encendida) -->
+              <ellipse cx="100" cy="100" rx="50" ry="50" fill="url(#bulbM)" opacity="0.9" class="ceph-bulb"/>
+              <circle cx="92" cy="92" r="18" fill="#FFFCE0" opacity="0.7" class="ceph-highlight"/>
+
+              <!-- Ojos -->
+              <ellipse cx="80" cy="92" rx="2.5" ry="2.5" fill="#FFFCE0" class="ceph-eye ceph-eye-l"/>
+              <ellipse cx="120" cy="92" rx="2.5" ry="2.5" fill="#FFFCE0" class="ceph-eye ceph-eye-r"/>
+              <circle cx="80" cy="92" r="0.9" fill="#5c3a12" class="ceph-pupil ceph-pupil-l"/>
+              <circle cx="120" cy="92" r="0.9" fill="#5c3a12" class="ceph-pupil ceph-pupil-r"/>
+
+              <!-- TURING label -->
+              <text x="100" y="215" text-anchor="middle" fill="#FFA11A"
+                font-family="'Syncopate', monospace" font-weight="700"
+                font-size="14" letter-spacing="4" class="ceph-name">TURING</text>
+
+              <!-- Línea debajo del nombre -->
+              <line x1="80" y1="225" x2="120" y2="225" stroke="#FFA11A" stroke-width="0.6" opacity="0.5"/>
+            </svg>
+            <span class="turing-pulse"></span>
+          </div>
           <div class="viz-title">
             <span class="dot dot-running"></span>
-            <span class="viz-prefix">ALGO/</span>
-            <span id="vizAlgoName">bubble</span>
-            <span class="viz-sep">::</span>
-            <span id="vizOrder" class="viz-sub">ASC</span>
+            <span class="viz-prefix">Algoritmo:</span>
+            <span id="vizAlgoName">Burbuja</span>
+            <span class="viz-sep">·</span>
+            <span id="vizOrder" class="viz-sub">Ascendente</span>
           </div>
           <div class="viz-metrics">
             <div class="metric"><span class="metric-label">CMP</span><strong id="mCompare">0</strong></div>
@@ -393,67 +274,111 @@
           </div>
         </div>
 
-        <div class="canvas-wrap">
+        <div class="canvas-wrap" data-fx="blur-in" data-delay="0.12">
           <canvas id="viz-canvas" width="900" height="520"></canvas>
           <div class="canvas-overlay" id="canvasOverlay">
             <div class="overlay-content">
               <div class="overlay-icon">▷</div>
               <p>Listo para iniciar</p>
-              <span>Configura los parámetros y presiona <strong>Iniciar</strong></span>
+              <span>Ajusta los parámetros y pulsa <strong>Iniciar</strong></span>
             </div>
           </div>
         </div>
 
-        <div class="legend">
+        <div class="legend" data-fx="fade-up" data-delay="0.2">
           <span class="legend-item"><i style="background:#3B82F6"></i> Sin visitar</span>
           <span class="legend-item"><i style="background:#FACC15"></i> Comparando</span>
-          <span class="legend-item"><i style="background:#EF4444"></i> Intercambiando</span>
+          <span class="legend-item"><i style="background:#EF4444"></i> Intercambio</span>
           <span class="legend-item"><i style="background:#22C55E"></i> Ordenado</span>
+          <span class="legend-item"><i style="background:#A855F7"></i> Pivote</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- TURING EXPLICA -->
-  <section id="explica" class="panel">
-    <div class="section-head reveal" data-reveal>
-      <span class="section-kicker">02 — Cephalon Turing explica</span>
-      <h2>Cómo funciona cada algoritmo</h2>
-      <p>Turing desglosa la lógica, el pseudocódigo y la complejidad de cada método.</p>
+   <section id="explica" class="panel">
+
+    <div class="section-head" data-fx="fade-up">
+      <span class="section-kicker" data-words>02 — Análisis</span>
+      <h2 data-fx="clip-h">Estructura interna de cada método</h2>
+      <p data-words>Visualizaciones a medida, pseudocódigo y complejidad de cada algoritmo.</p>
     </div>
 
     <div class="explain-grid">
 
-      <aside class="turing-mini reveal" data-reveal>
-        <div class="turing-mini-stage">
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <aside class="turing-mini" data-fx="rotate-in" data-tilt="6">
+        <div class="turing-mini-stage" id="turingInteractive" role="button" tabindex="0" aria-describedby="speechBubble voiceHint" aria-label="Turing. Activar para cambiar el algoritmo explicado.">
+          <svg viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" class="turing-svg">
             <defs>
-              <radialGradient id="miniGold" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFF6C2"/>
-                <stop offset="60%" stop-color="#FFA11A"/>
-                <stop offset="100%" stop-color="#7A3B07" stop-opacity="0"/>
+              <radialGradient id="sudaGlow" cx="50%" cy="48%" r="60%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="18%" stop-color="#fff6c2"/>
+                <stop offset="44%" stop-color="#ffd066" stop-opacity="0.95"/>
+                <stop offset="76%" stop-color="#ff9c1a" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#4a2300" stop-opacity="0"/>
               </radialGradient>
-              <linearGradient id="miniEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FFE07A"/>
-                <stop offset="100%" stop-color="#C46300"/>
+              <linearGradient id="sudaFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff2c2"/>
+                <stop offset="38%" stop-color="#ffb84d"/>
+                <stop offset="72%" stop-color="#ff8b1a"/>
+                <stop offset="100%" stop-color="#fff2c2"/>
               </linearGradient>
+              <filter id="sudaBloom" x="-70%" y="-70%" width="240%" height="240%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="sudaSoft" x="-70%" y="-70%" width="240%" height="240%">
+                <feGaussianBlur stdDeviation="2.5"/>
+              </filter>
             </defs>
-            <polygon points="100,20 160,70 180,120 160,170 100,200 40,170 20,120 40,70"
-              fill="#0a0303" stroke="url(#miniEdge)" stroke-width="2"/>
-            <circle cx="100" cy="100" r="42" fill="url(#miniGold)" class="mini-core"/>
-            <ellipse cx="85" cy="88" rx="6" ry="3" fill="#FFE89C"/>
-            <ellipse cx="115" cy="88" rx="6" ry="3" fill="#FFE89C"/>
-            <polygon points="100,98 112,128 88,128" fill="#3a1a00" stroke="#FFD580" stroke-width="1"/>
-            <text x="100" y="195" text-anchor="middle" fill="#FFA11A" font-family="Orbitron" font-size="9">TURING</text>
+
+            <!-- Resplandor y núcleo holográfico -->
+            <circle cx="120" cy="120" r="92" fill="url(#sudaGlow)" opacity="0.4" filter="url(#sudaSoft)" class="ceph-sphere-aura"/>
+            <circle cx="120" cy="120" r="66" fill="url(#sudaGlow)" opacity="0.25" class="ceph-sphere-volume"/>
+
+            <!-- Marco central: diamante luminoso -->
+            <g class="ceph-frame" filter="url(#sudaBloom)">
+              <path d="M120 22 L194 120 L120 218 L46 120 Z" fill="none" stroke="url(#sudaFrame)" stroke-width="2.8"/>
+              <path d="M120 42 L174 120 L120 198 L66 120 Z" fill="none" stroke="#ffc857" stroke-width="0.9" opacity="0.86"/>
+              <path d="M120 22 L138 44 M194 120 L174 120 M120 218 L120 198 M46 120 L66 120" stroke="#fff6c2" stroke-width="3" opacity="0.9"/>
+            </g>
+
+            <!-- Fragmentos suspendidos en el campo holográfico -->
+            <g class="ceph-shards" fill="url(#sudaFrame)" filter="url(#sudaBloom)">
+              <path d="M48 84 L66 66 L74 86 L60 100 Z"/>
+              <path d="M180 56 L200 74 L191 90 L170 75 Z"/>
+              <path d="M48 168 L66 154 L74 172 L60 188 Z"/>
+              <path d="M180 162 L200 146 L207 168 L189 184 Z"/>
+              <path d="M96 14 L112 6 L116 26 L102 32 Z"/>
+              <path d="M126 218 L142 228 L134 246 L120 236 Z"/>
+            </g>
+
+            <!-- Energía ondulante: voz y sistema vivo -->
+            <g class="ceph-energy" fill="none" stroke-linecap="round">
+              <path d="M52 116 C70 92 73 158 92 124 S116 92 132 124 S156 162 188 116" stroke="#fff2c2" stroke-width="2" opacity="0.8"/>
+              <path d="M53 128 C71 104 76 174 94 132 S118 104 134 134 S156 172 187 128" stroke="#ffb84d" stroke-width="1.5" opacity="0.86"/>
+              <path d="M65 92 C85 116 83 138 100 108 S128 82 152 122" stroke="#ffd066" stroke-width="1" opacity="0.72"/>
+              <path d="M64 148 C80 120 90 170 110 138 S136 112 162 152" stroke="#ffffff" stroke-width="0.8" opacity="0.64"/>
+            </g>
+
+            <!-- Identidad, debajo del render -->
+            <text x="120" y="252" text-anchor="middle" fill="#ffd066"
+              font-family="'Syncopate', monospace" font-weight="700"
+              font-size="14" letter-spacing="5" class="ceph-name">TURING</text>
+            <line x1="92" y1="262" x2="148" y2="262" stroke="#ffb84d" stroke-width="0.7" opacity="0.7"/>
           </svg>
+          <div id="cephalon-3d" class="cephalon-3d" aria-hidden="true"></div>
           <div class="speech-bubble" id="speechBubble">
             Selecciona un algoritmo para que te lo explique.
           </div>
+          <span id="voiceHint" class="voice-hint">Pulsa sobre Turing para cambiar de algoritmo</span>
+          <span id="voiceStatus" class="visually-hidden" aria-live="polite"></span>
         </div>
       </aside>
 
-      <div class="explain-content reveal" data-reveal>
-        <div class="tabs" role="tablist">
+      <div class="explain-content" data-fx="fade-right" data-delay="0.15">
+        <div class="tabs" role="tablist" data-fx="fade-up" data-delay="0.2" data-stagger=".tab" data-stagger-step="0.1">
           <button class="tab active" data-algo="bubble" role="tab">Burbuja</button>
           <button class="tab" data-algo="tree" role="tab">Árbol</button>
           <button class="tab" data-algo="tim" role="tab">Tim</button>
@@ -461,7 +386,7 @@
 
         <div class="explain-grid-2">
           <!-- VISOR DIDÁCTICO ESPECÍFICO -->
-          <div class="viz-stage" id="vizStage">
+            <div class="viz-stage" id="vizStage" data-fx="fade-up" data-delay="0.1">
             <div class="viz-stage-header">
               <span class="viz-prefix">ALGO/</span>
               <span class="viz-name" id="vizStageName">bubble</span>
@@ -521,7 +446,7 @@
           </div>
 
           <!-- Panel de información: descripción, pseudocódigo, complejidad -->
-          <article class="info-panel" id="explainCard">
+          <article class="info-panel" id="explainCard" data-fx="fade-right" data-delay="0.22" data-tilt="3">
             <!-- se inyecta dinámicamente -->
           </article>
         </div>
@@ -531,27 +456,27 @@
 
   <!-- COMPARATIVA -->
   <section id="comparativa" class="panel">
-    <div class="section-head reveal" data-reveal>
-      <span class="section-kicker">03 — Análisis experimental</span>
-      <h2>Comparación de rendimiento</h2>
-      <p>Ejecuta los algoritmos con el mismo conjunto de datos y observa cuánto tarda cada uno.</p>
+    <div class="section-head" data-fx="fade-up">
+      <span class="section-kicker" data-words>03 — Comparativa experimental</span>
+      <h2 data-fx="clip-h">Tiempos medidos</h2>
+      <p data-words>Para un mismo conjunto de datos aleatorios, se mide el tiempo de cada algoritmo y se grafica.</p>
     </div>
 
     <div class="compare-grid">
 
-      <div class="compare-card reveal" data-reveal>
+        <div class="compare-card" data-fx="fade-left" data-tilt="4">
         <div class="compare-head">
           <h3>Ejecutar comparativa</h3>
-          <p>Usa el mismo array aleatorio para todos los algoritmos.</p>
+          <p>Los tres algoritmos reciben el mismo conjunto de datos aleatorios.</p>
         </div>
         <div class="compare-controls">
           <div class="field">
             <label for="cmpSize">Cantidad de datos <span class="value-tag" id="cmpSizeValue">60</span></label>
             <input type="range" id="cmpSize" min="10" max="500" value="60" />
           </div>
-          <button id="btnCompare" class="btn btn-primary full">
+          <button id="btnCompare" class="btn btn-primary full" data-magnetic="0.25" data-ripple>
             <svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 3v18h18M7 14l4-4 4 4 5-5"/></svg>
-            Ejecutar todos los algoritmos
+            Ejecutar los tres algoritmos
           </button>
           <div class="progress" id="cmpProgress" aria-hidden="true">
             <div class="progress-bar" id="cmpProgressBar"></div>
@@ -559,26 +484,91 @@
         </div>
       </div>
 
-      <div class="chart-card reveal" data-reveal>
-        <h3>Tiempo de ejecución (ms)</h3>
+      <div class="chart-card" data-fx="fade-right" data-tilt="4" data-delay="0.2">
+        <h3>Tiempo medido (ms)</h3>
         <div class="chart-wrap">
           <canvas id="cmpChart"></canvas>
+          <div class="chart-empty" id="chartEmpty">Ejecuta la comparativa para mostrar mediciones reales.</div>
         </div>
+      </div>
+    </div>
+
+    <div class="measurement-grid">
+      <article class="measurement-card" data-fx="fade-up" data-tilt="2">
+        <div class="measurement-heading">
+          <div>
+            <span class="section-kicker">Método de medición</span>
+            <h3>De dónde salen estos datos</h3>
+          </div>
+          <span class="measurement-mark">μ / σ</span>
+        </div>
+        <p>El navegador genera los datos. Cada algoritmo recibe una copia del mismo arreglo y se ejecuta 7 veces. La gráfica muestra la media de esas ejecuciones, no un valor inventado.</p>
+        <div class="formula-row">
+          <code>media = Σ tiempoᵢ / k</code>
+          <code>σ = √(Σ(ti − media)² / k)</code>
+        </div>
+        <p class="source-note">Fuente de datos: medición local con <code>performance.now()</code>. La interfaz limita <strong>n ≤ 500</strong> para no bloquear el navegador. Los tiempos dependen del equipo y no sustituyen el análisis asintótico.</p>
+        <p class="source-note">Base teórica: Cormen, Leiserson, Rivest y Stein, <em>Introduction to Algorithms</em> (4.ª ed., 2022); Goodrich, Tamassia y Goldwasser, <em>Data Structures and Algorithms in Java</em> (6.ª ed., 2022).</p>
+        <p class="source-note caveat"><strong>¿Por qué a veces Tim Sort parece más lento?</strong> En arreglos aleatorios pequeños el gasto fijo de Tim (crear runs, fusionar, detectar descendencia) domina sobre su ventaja teórica. Tim Sort brilla con datos parcialmente ordenados, valores repetidos o n grandes. Aquí el generador usa un PRNG determinista y mide los tres algoritmos sobre el mismo vector; los resultados son evidencia local, no la complejidad asintótica.</p>
+      </article>
+
+      <article class="measurement-card" data-fx="fade-up" data-delay="0.12" data-tilt="2">
+        <div class="measurement-heading">
+          <div>
+            <span class="section-kicker">Pruebas de correctitud</span>
+            <h3>Casos de validación</h3>
+          </div>
+          <span class="test-status" id="testStatus">Pendiente</span>
+        </div>
+        <p>Se comprueba que la salida sea ordenada en ambos sentidos con arreglos vacíos, repetidos, ordenados, inversos y aleatorios.</p>
+        <div class="validation-list" id="validationList" aria-live="polite">
+          <span class="validation-item pending">Esperando ejecución</span>
+        </div>
+        <button id="btnRunTests" class="btn btn-ghost full" data-ripple>Ejecutar pruebas</button>
+      </article>
+    </div>
+
+    <div class="benchmark-card" data-fx="scale-in" data-delay="0.18">
+      <div class="benchmark-heading">
+        <div>
+          <span class="section-kicker">Resultados reproducibles</span>
+          <h3>Resumen estadístico</h3>
+        </div>
+        <span id="benchmarkStatus" class="benchmark-status">Aún no hay mediciones</span>
+      </div>
+      <div class="benchmark-scroll">
+        <table class="benchmark-table">
+          <thead>
+            <tr><th>Algoritmo</th><th>Media</th><th>Mínimo</th><th>Máximo</th><th>Desv. estándar</th><th>Comparaciones</th></tr>
+          </thead>
+          <tbody id="benchmarkBody">
+            <tr><td colspan="6">Ejecuta la comparativa para obtener datos.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
   <!-- TABLA -->
   <section id="tabla" class="panel">
-    <div class="section-head reveal" data-reveal>
-      <span class="section-kicker">04 — Análisis teórico</span>
-      <h2>Tabla comparativa de los modelos</h2>
-      <p>Complejidad temporal, espacial y propiedades de estabilidad de cada algoritmo.</p>
+    <div class="section-head" data-fx="fade-up">
+      <span class="section-kicker" data-words>04 — Complejidad algorítmica</span>
+      <h2 data-fx="clip-h">Tabla teórica</h2>
+      <p data-words>Complejidad en tiempo (mejor, promedio, peor caso) y en espacio de cada método.</p>
     </div>
-
-    <div class="table-card reveal" data-reveal>
+    <div class="table-card" data-fx="scale-in" data-tilt="3">
       <div class="table-scroll">
         <table class="cmp-table">
+          <colgroup>
+            <col style="width: 13%">
+            <col style="width: 11%">
+            <col style="width: 11%">
+            <col style="width: 11%">
+            <col style="width: 10%">
+            <col style="width: 10%">
+            <col style="width: 12%">
+            <col style="width: 22%">
+          </colgroup>
           <thead>
             <tr>
               <th>Algoritmo</th>
@@ -592,13 +582,14 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Burbuja</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Sí</td><td>No</td><td>Didáctico, conjuntos pequeños</td></tr>
-            <tr><td>Árbol (Tree)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(n)</td><td>Sí</td><td>No</td><td>Datos con estructura jerárquica</td></tr>
-            <tr><td>Tim</td><td>O(n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Sí</td><td>No*</td><td>Estándar en Python, Java y .NET</td></tr>
+            <tr><td>Burbuja</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Sí</td><td>No</td><td>Conjuntos pequeños y fines didácticos</td></tr>
+            <tr><td>Árbol (Tree)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(n)</td><td>No</td><td>No</td><td>Datos jerárquicos o con búsqueda asociada</td></tr>
+            <tr><td>Tim</td><td>O(n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Sí</td><td>No</td><td>Estándar en Python, Java y .NET</td></tr>
           </tbody>
         </table>
       </div>
     </div>
+    <p class="table-note">La notación O describe el crecimiento cuando n aumenta. En Tree Sort, un árbol degenerado produce el peor caso O(n²); en Tim Sort, detectar una secuencia ya ordenada permite el mejor caso O(n).</p>
   </section>
 
   <!-- Divisor diagonal entre secciones -->
@@ -608,20 +599,21 @@
   <footer class="footer">
     <div class="footer-inner">
       <div>
-        <div class="logo">
+        <div class="logo" data-magnetic="0.3">
           <span class="logo-mark">◇</span>
-          <span class="logo-text">SORT<span class="accent">.TURING</span></span>
+          <span class="logo-text">Proyecto Discreta</span>
         </div>
-        <p class="footer-note">Trabajo académico · Matemática Discreta · Visualizador de algoritmos de ordenamiento.</p>
+        <p class="footer-note">Trabajo académico — Facultad de Ciencias Exactas · Cátedra de Matemática Discreta.</p>
       </div>
       <div class="footer-meta">
-        <span>© <span id="year"></span> — Hecho con fines educativos</span>
+        <span>© <span id="year"></span> · Material de estudio</span>
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="js/boot.js"></script>
   <script src="js/algorithms/bubble.js"></script>
   <script src="js/algorithms/tree.js"></script>
@@ -635,6 +627,9 @@
   <script src="js/algorithmViz/controller.js"></script>
   <script src="js/explainer.js"></script>
   <script src="js/comparator.js"></script>
+  <script src="js/wovenLight.js"></script>
+  <script src="js/cephalon3d.js"></script>
+  <script src="js/scrollFX.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

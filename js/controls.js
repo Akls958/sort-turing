@@ -54,7 +54,7 @@
     mSwap: $('mSwap'),
     mTime: $('mTime'),
     overlay: $('canvasOverlay'),
-    turingStage: document.querySelector('.turing-stage'),
+    turingStage: document.querySelector('.turing-mini-stage'),
   };
 
   function updateMetrics(step) {
