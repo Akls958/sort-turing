@@ -308,34 +308,6 @@
     }
   }
 
-  /* ---------- 9. Table row stagger ---------- */
-  function setupTableStagger() {
-    const tables = $$('.cmp-table');
-    tables.forEach(table => {
-      const rows = $$('tbody tr', table);
-      rows.forEach((row, i) => {
-        row.style.opacity = '0';
-        row.style.transform = 'translateX(-12px)';
-        row.style.transition = `opacity 0.5s ${i * 0.06}s var(--ease-out), transform 0.5s ${i * 0.06}s var(--ease-out), background 0.2s`;
-      });
-
-      const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          rows.forEach(row => {
-            row.style.opacity = '1';
-            row.style.transform = 'translateX(0)';
-          });
-        } else {
-          rows.forEach(row => {
-            row.style.opacity = '0';
-            row.style.transform = 'translateX(-12px)';
-          });
-        }
-      });
-      observer.observe(table);
-    });
-  }
-
   /* ---------- Init ---------- */
   function init() {
     setupReveals();
@@ -346,7 +318,6 @@
     setupParallax();
     setupRipple();
     setupCursorGlow();
-    setupTableStagger();
   }
 
   if (document.readyState === 'loading') {

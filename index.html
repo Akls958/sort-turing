@@ -68,7 +68,6 @@
         <a href="#controls">Visualizador</a>
         <a href="#explica">Análisis</a>
         <a href="#comparativa">Comparativa</a>
-        <a href="#tabla">Complejidad</a>
       </nav>
     </div>
   </header>
@@ -100,7 +99,7 @@
           <span>Comenzar experimento</span>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#tabla" class="woven-btn woven-btn-ghost" data-magnetic="0.2" data-ripple>Tabla comparativa</a>
+        <a href="#comparativa" class="woven-btn woven-btn-ghost" data-magnetic="0.2" data-ripple>Ver comparativa</a>
       </div>
 
       <ul class="woven-stats" id="wovenStats" data-fx="fade-up" data-delay="0.5" data-stagger="li" data-stagger-step="0.12">
@@ -547,49 +546,6 @@
         </table>
       </div>
     </div>
-  </section>
-
-  <!-- TABLA -->
-  <section id="tabla" class="panel">
-    <div class="section-head" data-fx="fade-up">
-      <span class="section-kicker" data-words>04 — Complejidad algorítmica</span>
-      <h2 data-fx="clip-h">Tabla teórica</h2>
-      <p data-words>Complejidad en tiempo (mejor, promedio, peor caso) y en espacio de cada método.</p>
-    </div>
-    <div class="table-card" data-fx="scale-in" data-tilt="3">
-      <div class="table-scroll">
-        <table class="cmp-table">
-          <colgroup>
-            <col style="width: 13%">
-            <col style="width: 11%">
-            <col style="width: 11%">
-            <col style="width: 11%">
-            <col style="width: 10%">
-            <col style="width: 10%">
-            <col style="width: 12%">
-            <col style="width: 22%">
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Algoritmo</th>
-              <th>Mejor caso</th>
-              <th>Caso promedio</th>
-              <th>Peor caso</th>
-              <th>Espacio</th>
-              <th>Estable</th>
-              <th>Recursivo</th>
-              <th>Uso recomendado</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Burbuja</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Sí</td><td>No</td><td>Conjuntos pequeños y fines didácticos</td></tr>
-            <tr><td>Árbol (Tree)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(n)</td><td>No</td><td>No</td><td>Datos jerárquicos o con búsqueda asociada</td></tr>
-            <tr><td>Tim</td><td>O(n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Sí</td><td>No</td><td>Estándar en Python, Java y .NET</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <p class="table-note">La notación O describe el crecimiento cuando n aumenta. En Tree Sort, un árbol degenerado produce el peor caso O(n²); en Tim Sort, detectar una secuencia ya ordenada permite el mejor caso O(n).</p>
   </section>
 
   <!-- Divisor diagonal entre secciones -->

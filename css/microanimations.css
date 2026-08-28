@@ -20,18 +20,9 @@ input[type="range"]:hover {
 }
 
 /* Tablas: micro-feedback en hover */
-.cmp-table tbody tr {
-  position: relative;
+.cmp-table tbody tr,
+.benchmark-table tbody tr {
   transition: background 0.2s var(--ease-out);
-}
-
-.cmp-table tbody tr td {
-  transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out);
-}
-
-.cmp-table tbody tr:hover td:first-child {
-  color: var(--gold-100);
-  text-shadow: 0 0 8px rgba(255, 161, 26, 0.3);
 }
 
 /* Toggle: animación más clara al cambiar de estado */
@@ -171,7 +162,6 @@ input[type="range"]:hover {
 .viz-panel:hover,
 .compare-card:hover,
 .chart-card:hover,
-.table-card:hover,
 .explain-card:hover {
   border-color: var(--border-strong);
   transition: border-color 0.3s var(--ease-out);

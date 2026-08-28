@@ -221,15 +221,6 @@
   display: none;
 }
 
-.table-note {
-  margin: 16px 2px 0;
-  padding-left: 14px;
-  border-left: 2px solid var(--cyan-400);
-  color: var(--text-3);
-  font-size: 0.82rem;
-  line-height: 1.6;
-}
-
 .caveat {
   background: rgba(34, 211, 238, 0.05);
   border-color: rgba(34, 211, 238, 0.35);

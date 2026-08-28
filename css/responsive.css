@@ -83,12 +83,15 @@
     grid-template-columns: 1fr;
   }
 
-  .cmp-table {
+  .cmp-table,
+  .benchmark-table {
     font-size: 0.82rem;
   }
 
   .cmp-table th,
-  .cmp-table td {
+  .cmp-table td,
+  .benchmark-table th,
+  .benchmark-table td {
     padding: 10px 8px;
   }
 

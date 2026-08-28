@@ -134,11 +134,8 @@
    ============================================ */
 
 /* Tabla: realce suave en hover sin alterar la cuadrícula */
-.cmp-table tbody tr td {
-  transition: background 0.3s, color 0.3s;
-}
-
-.cmp-table tbody tr:hover td:first-child {
+.cmp-table tbody tr:hover td:first-child,
+.benchmark-table tbody tr:hover td:first-child {
   color: var(--gold-100);
 }
 
